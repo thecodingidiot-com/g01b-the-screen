@@ -92,6 +92,8 @@ run_logic_tests() {
 # define G01B_GAME_H
 
 # include "libtci.h"
+# include <fcntl.h>
+# include <unistd.h>
 
 # define LEVELS 15
 
@@ -346,7 +348,9 @@ summary() {
     printf "  %d / %d tests passed\n" "$pass_count" "$total"
     hr
     echo ""
-    [[ $fail_count -gt 0 ]] && exit 1
+    if [[ $fail_count -gt 0 ]]; then
+        exit 1
+    fi
 }
 
 # ── main ──────────────────────────────────────────────────────────────────────
