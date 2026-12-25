@@ -9,15 +9,24 @@ backgrounds.
 
 ## Follow my journey
 
-Clone this repo and copy `test.sh` into your working directory. Work through
-the chapter's implementation pages, building the game one layer at a time.
-When you reach the final page, run the tester:
+Clone this repo and start your practice directory from it:
 
 ```bash
+cd ~
 git clone https://github.com/thecodingidiot-com/g01b-the-screen.git
-cp g01b-the-screen/test.sh ~/g01b-practice/
+mkdir g01b-practice
+cp -r g01b-the-screen/solution/libtci g01b-practice/
+cp g01b-the-screen/solution/load.c g01b-the-screen/fixtures/questions.txt g01b-practice/
+```
+
+Work through the chapter's implementation pages, building the game one layer
+at a time. When you reach the final page, run the tester from your practice
+directory:
+
+```bash
 cd ~/g01b-practice
-bash test.sh
+cp libtci/libtci.a libtci/libtciutil.a libtci/libtci.h .
+bash ~/g01b-the-screen/test.sh
 ```
 
 ---
@@ -44,8 +53,8 @@ state machine. The full project brief is in the chapter's **Self** tab.
 # Requires libsdl2-dev, libsdl2-image-dev, libsdl2-ttf-dev
 sudo apt install libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev
 
-# Generate background assets (requires Python 3 + Pillow)
-bash gen_assets.sh
+# Generate background assets into ./assets (requires Python 3 + Pillow)
+bash ~/g01b-the-screen/solution/gen_assets.sh
 
 # Build (libtci is compiled in-tree)
 make

@@ -9,7 +9,7 @@ What does write() return on success?|0|The number of bytes written|A pointer to 
 Which ANSI escape sequence resets terminal colour?|033[1m|033[0m|033[33m|033[2J|1|The answer is B: \033[0m.
 In a Makefile, what does .PHONY declare?|A file that will never be created|A target that does not correspond to a file|A variable|A pattern rule|1|The answer is B: a target that does not correspond to a file.
 What does tci_getline return at end-of-file?|An empty string|0|-1|NULL|3|The answer is D: NULL.
-Which operator in C tests a single bit?|^|~|&||&|2|The answer is C: bitwise AND.
+Which operator in C tests a single bit?|^|~|&|!|2|The answer is C: bitwise AND.
 What does the Fisher-Yates shuffle guarantee?|Alphabetical order|A uniform random permutation|The same sequence every run|Sorted descending order|1|The answer is B: a uniform random permutation.
 What does realloc(NULL, n) do?|Returns NULL|Crashes|Behaves like malloc(n)|Returns a zero-filled buffer|2|The answer is C: it behaves exactly like malloc(n).
 Which C standard is used throughout this curriculum?|C89|C11|C17|C99|3|The answer is D: C99.
