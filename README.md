@@ -89,7 +89,8 @@ Five test categories run sequentially:
 2. **Game init** — initial state is `STATE_TITLE`, level 0, safe\_level -1,
    lifelines 7 (all three bits set).
 3. **Safe-level advancement** — `next_question()` sets `safe_level` to 4
-   after reaching level 5, and to 9 after reaching level 10.
+   once level 5 is passed, and to 9 once level 10 is passed; reaching either
+   level banks nothing by itself.
 4. **Lifeline bitfield** — all three lifelines start available; each is
    cleared on use; used lifelines cannot be re-used.
 5. **State transitions** — `evaluate_answer()` moves to `STATE_CORRECT` on a

@@ -200,15 +200,24 @@ int run_tests(void)
     g.state = STATE_CORRECT;
     g.level = 3;
     next_question(&g);
+    if (g.safe_level == -1) {
+        printf("PASS safe_level: nothing banked on reaching level 5\n");
+        pass++;
+    } else {
+        printf("FAIL safe_level: got %d on reaching level 5, want -1\n", g.safe_level);
+        fail++;
+    }
+    g.state = STATE_CORRECT;
+    next_question(&g);
     if (g.safe_level == 4) {
-        printf("PASS safe_level: set to 4 after reaching level 5\n");
+        printf("PASS safe_level: set to 4 once level 5 is passed\n");
         pass++;
     } else {
         printf("FAIL safe_level: got %d, want 4\n", g.safe_level);
         fail++;
     }
     if (g.state == STATE_QUESTION) {
-        printf("PASS state: STATE_QUESTION at safe level\n");
+        printf("PASS state: STATE_QUESTION after a safe level\n");
         pass++;
     } else {
         printf("FAIL state: got %d, want STATE_QUESTION (%d)\n", g.state, STATE_QUESTION);
@@ -217,8 +226,17 @@ int run_tests(void)
     g.level = 8;
     g.state = STATE_CORRECT;
     next_question(&g);
+    if (g.safe_level == 4) {
+        printf("PASS safe_level: still 4 on reaching level 10\n");
+        pass++;
+    } else {
+        printf("FAIL safe_level: got %d on reaching level 10, want 4\n", g.safe_level);
+        fail++;
+    }
+    g.state = STATE_CORRECT;
+    next_question(&g);
     if (g.safe_level == 9) {
-        printf("PASS safe_level: set to 9 after reaching level 10\n");
+        printf("PASS safe_level: set to 9 once level 10 is passed\n");
         pass++;
     } else {
         printf("FAIL safe_level: got %d, want 9\n", g.safe_level);
