@@ -42,7 +42,7 @@ state machine. The full project brief is in the chapter's **Self** tab.
 | File        | Contents                                                               |
 | ----------- | ---------------------------------------------------------------------- |
 | `main.c`    | SDL2 init, asset load, game init, event loop, cleanup                  |
-| `load.c`    | `load_questions()`, `free_questions()` — no SDL2, same as g01a         |
+| `load.c`    | `load_questions()`, `free_questions()` — no SDL2, g01a's, reorganised  |
 | `game.c`    | `game_init()`, `game_free()`, `evaluate_answer()`, `handle_lifeline()`, `next_question()` — no SDL2 |
 | `render.c`  | `render_frame()` and all `draw_*` functions; SDL2_image PNG backgrounds |
 | `font.c`    | `font_load()`, `font_free()`, `draw_string()` via SDL2_ttf              |
@@ -79,8 +79,7 @@ make
 ## What the tester checks
 
 The tester compiles `load.c` and the SDL2-free subset of `game.c` without
-SDL2 headers. Graphical output is not covered; the tester states this
-explicitly.
+SDL2 headers. Graphical output is not covered.
 
 Five test categories run sequentially:
 
